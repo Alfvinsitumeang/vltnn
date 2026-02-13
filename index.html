@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Ucapan Valentine</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+            color: #d63384;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Efek bintang jatuh sederhana */
+        .star {
+            position: absolute;
+            font-size: 1.5em;
+            color: #ffd700;
+            animation: fall 6s linear infinite;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .star:nth-child(1) { left: 20%; animation-delay: 0s; }
+        .star:nth-child(2) { left: 50%; animation-delay: 1s; }
+        .star:nth-child(3) { left: 70%; animation-delay: 2s; }
+
+        h1 {
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeIn 2s ease-in-out;
+            margin: 10px;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin: 15px;
+            animation: slideUp 2s ease-in-out 1s both;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5em;
+            color: #e91e63;
+            animation: fall 5s linear infinite;
+            pointer-events: none;
+        }
+
+        .heart:nth-child(odd) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart:nth-child(even) {
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .heart:nth-child(3) { left: 40%; animation-delay: 1s; }
+        .heart:nth-child(4) { left: 60%; animation-delay: 3s; }
+
+        button {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .surat-container {
+            margin-top: 20px;
+            perspective: 1000px;
+        }
+
+        .surat {
+            width: 90vw;
+            height: 350px;
+            background: white;
+            border: 2px solid #d63384;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+
+        .surat.open {
+            transform: rotateY(180deg);
+        }
+
+        .surat-front, .surat-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9em;
+            padding: 15px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .surat-front {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border-radius: 10px;
+        }
+
+        .surat-back {
+            background: #fff;
+            color: #d63384;
+            transform: rotateY(180deg);
+            border-radius: 10px;
+            line-height: 1.6;
+            text-align: left;
+            overflow-y: auto;
+        }
+
+        .surat-back p {
+            margin: 0;
+            font-size: 0.85em;
+        }
+
+        /* Game area */
+        .game-container {
+            margin-top: 20px;
+            width: 80vw;
+            max-width: 400px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #d63384;
+        }
+
+        .game-heart {
+            position: absolute;
+            font-size: 2em;
+            color: #e91e63;
+            cursor: pointer;
+            animation: gameFall 3s linear forwards;
+        }
+
+        .score {
+            font-size: 1.2em;
+            margin: 10px;
+        }
+
+        /* Kontrol audio */
+        audio {
+            margin-top: 15px;
+            width: 80vw;
+            max-width: 90%;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Responsivitas untuk mobile */
+        @media (max-width: 600px) {
+            .surat {
+                width: 85vw;
+                height: 300px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 1em;
+            }
+            audio {
+                width: 75vw;
+            }
+            .heart, .star {
+                font-size: 1.2em;
+            }
+            .game-container {
+                width: 90vw;
+                height: 150px;
+            }
+        }
+
+        /* Animasi sederhana */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fall {
+            from { top: -10%; }
+            to { top: 110%; }
+        }
+
+        @keyframes gameFall {
+            from { top: -50px; }
+            to { top: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bintang jatuh sederhana -->
+    <div class="star">✨</div>
+    <div class="star">⭐</div>
+    <div class="star">✨</div>
+
+    <h1>Selamat Hari Valentine!</h1>
+    <p>Kamu adalah wanita tangguh dan mandiri yang pernah aku kenal!</p>
+    <button onclick="alert('Balas surat ini dengan senyumanmu!')">Klik untuk Kejutan</button>
+    
+    <!-- Bagian Surat -->
+    <div class="surat-container">
+        <div class="surat" onclick="this.classList.toggle('open')">
+            <div class="surat-front">
+                Klik untuk Membuka Surat 💌
+            </div>
+            <div class="surat-back">
+                <p><strong>from[Alfvin],</strong><br><br>
+                Aku hanya ingin kamu tahu bahwa kamu adalah pribadi yang kuat, 
+                meskipun mungkin tidak selalu kamu sadari. Hidup kadang membawa hal-hal yang melelahkan, membuat hati terasa berat,
+                 dan pikiran penuh beban. Tapi dari semua yang kamu lewati sampai hari ini,
+                 terlihat jelas bahwa kamu bukan orang yang mudah menyerah.<br><br>
+                Jangan ragu pada dirimu sendiri. Kamu lebih berharga daripada yang kamu pikirkan, lebih kuat daripada yang kamu rasakan,
+                 dan lebih berarti daripada yang bisa diungkapkan kata-kata.<br><br>
+                <em>Tetaplah melangkah dengan caramu sendiri. Dunia ini menjadi tempat yang lebih baik karena ada kamu di dalamnya.<br>
+                [A.S]</em></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Game: Klik Hati untuk Skor -->
+    <div class="score">Skor: <span id="score">0</span></div>
+    <div class="game-container" id="gameArea">
+        <!-- Hati akan ditambahkan oleh JavaScript -->
+    </div>
+    <button onclick="startGame()">Mulai Game Cinta ❤️</button>
+    
+    <!-- Musik -->
+    <audio controls autoplay loop>
+        <source src="ssstik.io_1770906321669.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung elemen audio.
+    </audio>
+    
+    <!-- Hati jatuh sederhana -->
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+
+    <script>
+        let score = 0;
+        let gameInterval;
+
+        function startGame() {
+            score = 0;
+            document.getElementById('score').textContent = score;
+            document.getElementById('gameArea').innerHTML = '';
+            gameInterval = setInterval(createHeart, 1000); // Buat hati setiap 1 detik
+            setTimeout(() => clearInterval(gameInterval), 30000); // Game berjalan 30 detik
+        }
+
+        function createHeart() {
+            const gameArea = document.getElementById('gameArea');
+            const heart = document.createElement('div');
+            heart.classList.add('game-heart');
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * (gameArea.clientWidth - 50) + 'px';
+            heart.addEventListener('click', () => {
+                score++;
+                document.getElementById('score').textContent = score;
+                heart.remove();
+            });
+            gameArea.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000); // Hati hilang setelah 3 detik jika tidak diklik
+        }
+    </script>
+</body>
+</html>
